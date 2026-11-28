@@ -28,8 +28,13 @@ npm run dev          # local dev
 npm run build && npm run preview
 npm run typecheck
 npm test             # 34 unit tests
-npm run e2e          # full 10-lesson playthrough at 320x640 (Playwright)
-npm run e2e:shots    # one PNG per screen into .tmp/shots/
+npm run e2e          # Tier 1: mobile-320 functional playthrough, build inside machine lock
+npm run e2e:visual   # Tier 2: shots config, .tmp/shots/ and .tmp/responsive-shots/
+npm run e2e:shots    # lock-wrapped alias of e2e:visual
+npm run e2e:perf     # Tier 3: perf (currently empty)
+npm run e2e:full     # full regression: functional, visual, perf, soak
+npm run e2e:compat   # functional compatibility with SwiftShader
+npm run test:kit     # accepted testing kit self-tests
 ```
 
 ## Verification (2026-10-06 visual pass)
@@ -39,6 +44,8 @@ Observed locally after the correction pass: typecheck clean · 34/34 unit tests 
 Picture sizing note: picture cards, `.emoji-visual` and `.count-visual` use explicit `minmax(0, 1fr)` grid tracks so percentage heights resolve; without them the 192px art renders at intrinsic size and overflows. All art is preloaded at start-up (`src/main.tsx`) so cards never flash empty.
 
 ## Known Issues
+
+Testing infrastructure migrated on 2026-11-28 to the accepted machine-wide kit. Hardware Chromium is the default; global setup checks build identity and logs the renderer. Preview uses 4173 (4273 in a git worktree, `PREVIEW_PORT` override). Functional coverage retains the exact mobile/touch options; dedicated evidence is in `tests/visual/`. See `AGENTS.md` for the test map and workflow. One worker only until a qualifying benchmark is recorded. Run records: `.tmp/test-runs.jsonl`. Accepted 2026-11-28: 1/1 functional (playthrough) in 43 s, 1 worker, GTX 1080 (desktop benchmark).
 
 - Glyphs without a matching Fluent Emoji asset use an explicit text-emoji fallback and may still differ slightly by platform.
 - TTS voice quality/availability varies by device; no recorded audio yet.

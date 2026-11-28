@@ -3,8 +3,7 @@ import baseConfig from "./playwright.config";
 
 export default defineConfig({
   ...baseConfig,
-  testIgnore: undefined,
-  testMatch: "**/shots.spec.ts",
+  projects: baseConfig.projects!.filter((project) => project.name === "visual"),
   reporter: "line",
   use: {
     ...baseConfig.use,

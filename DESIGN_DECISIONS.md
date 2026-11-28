@@ -120,3 +120,15 @@ A useful rule:
 **Route geometry.** The treasure chest is a first-class measured road anchor between Animals and Numbers, so the ResizeObserver route passes through it at every breakpoint. Labels use alternating banner plates outside the road corridor, and the route reserves a full final-button clearance area rather than relying on viewport-specific offsets.
 
 **Offline art budget.** Fluent content art is normalized to 192px WebP and the two local fonts are aggressively scoped (Fredoka Latin plus an app-specific M PLUS Rounded 1c Japanese subset). This keeps the complete Workbox precache comfortably below 1 MB while retaining consistent offline typography and illustration.
+
+## 2026-11-28 — Machine-wide browser testing workflow
+
+**Decision.** Adopt the accepted testing kit unchanged in `tests/support/`. Every browser script acquires the machine-wide lock before building. Both configs use hardware Chromium by default, probe/log the WebGL renderer and verify preview HTML against this checkout's current build. Port remains 4173 (4273 in a git worktree; `PREVIEW_PORT` override). SwiftShader is opt-in through `CB_SWIFTSHADER=1` or the compatibility script.
+
+**Preserved behavior.** The functional project retains its `mobile-320` name and exact 320 x 640 mobile/touch device options, existing timeouts, CI retries and failure artifacts. Screenshot capture remains on the shots config with tracing, automatic screenshots and video off. `shots.spec.ts` moves from `tests/e2e/` to `tests/visual/` because it is the dedicated screen-evidence suite, including picture-containment guards. The complete-world functional spec stays in Tier 1. No perf-only specs exist to move; perf and soak projects are reserved as separate tiers.
+
+**Why.** Serialize heavy work across agents, prevent testing a different checkout's preview server, make renderer selection observable, and keep routine functional checks separate from screenshot, performance and soak runs. `.tmp/` was already ignored and holds the kit's run records. The app typecheck includes only `src/`; no TypeScript import-extension changes are needed. No gameplay or production code changes.
+
+**Rejected alternative.** SwiftShader as a Chromebook proxy: software rendering does not represent a physical Chromebook GPU. Desktop FPS must be labeled as a desktop benchmark; Chromebook performance is not measured. Existing mobile layout coverage remains appropriate independently of renderer choice.
+
+**Workers and acceptance.** One worker by default; `PW_WORKERS=2` is not eligible without a recorded qualifying benchmark. Accepted 2026-11-28: 1/1 functional (playthrough) in 43 s, 1 worker, GTX 1080 (desktop benchmark).

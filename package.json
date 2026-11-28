@@ -9,8 +9,13 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "e2e": "npm run build && playwright test",
-    "e2e:shots": "npm run build && playwright test tests/e2e/shots.spec.ts --config=playwright.shots.config.ts"
+    "e2e": "node tests/support/test-lock.mjs -- \"npm run build && playwright test --project=mobile-320\"",
+    "e2e:visual": "node tests/support/test-lock.mjs -- \"npm run build && playwright test --config=playwright.shots.config.ts --project=visual --pass-with-no-tests\"",
+    "e2e:shots": "npm run e2e:visual --",
+    "e2e:perf": "node tests/support/test-lock.mjs -- \"npm run build && playwright test --project=perf --pass-with-no-tests\"",
+    "e2e:full": "node tests/support/test-lock.mjs -- \"npm run build && playwright test --pass-with-no-tests\"",
+    "e2e:compat": "node tests/support/test-lock.mjs --swiftshader -- \"npm run build && playwright test --project=mobile-320\"",
+    "test:kit": "node --test tests/support/kit.selftest.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
